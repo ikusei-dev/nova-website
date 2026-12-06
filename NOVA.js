@@ -1,3 +1,42 @@
+// Count only intentional visits from this homepage to the NOVA web app.
+(() => {
+  const appUrl = "https://space-nova-pwa.netlify.app/";
+  function trackAppOpen(event) {
+    if (event.defaultPrevented || (event.type === "auxclick" && event.button !== 1)) return;
+    const link = event.target.closest?.("a[href]");
+    if (!link || link.href !== appUrl || typeof window.gtag !== "function") return;
+    const location = link.closest(".site-header") ? "header"
+      : link.closest(".hero-actions") ? "hero"
+      : link.closest(".download-section") ? "download"
+      : link.closest(".site-footer") ? "footer" : "other";
+    const sameTab = event.type === "click" && event.button === 0 &&
+      !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
+      (!link.target || link.target === "_self");
+    let navigated = false;
+    const navigate = () => {
+      if (!sameTab || navigated) return;
+      navigated = true;
+      window.location.assign(link.href);
+    };
+    if (sameTab) {
+      event.preventDefault();
+      window.setTimeout(navigate, 600); // Navigation still works if analytics is blocked.
+    }
+    try {
+      window.gtag("event", "pwa_open", {
+        send_to: "G-BCL8Q9KKXL",
+        link_url: appUrl,
+        button_location: location,
+        site_language: document.documentElement.lang,
+        event_callback: navigate,
+        event_timeout: 500
+      });
+    } catch (_) { navigate(); }
+  }
+  document.addEventListener("click", trackAppOpen);
+  document.addEventListener("auxclick", trackAppOpen);
+})();
+
 // Animated starfield background rendered inside the existing NOVA.js file.
 document.documentElement.classList.add("js-enabled");
 
