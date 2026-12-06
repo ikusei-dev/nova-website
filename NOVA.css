@@ -3548,3 +3548,18 @@ p {
     animation: none;
   }
 }
+
+/* Official app and social destinations */
+.social-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.social-card { position: relative; display: grid; gap: 12px; padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: rgba(121,223,255,.035); transition: border-color .2s, background .2s; }
+.social-card:hover { border-color: var(--cyan); background: rgba(121,223,255,.08); }
+.social-card:focus-visible, .nav-cta:focus-visible, .app-store-badge:focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px; }
+.social-card strong { font-size: 1.4rem; }
+.social-card > span:not(.social-symbol):not(.social-arrow) { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.social-symbol { color: var(--cyan); font-size: 2rem; line-height: 1; }
+.social-arrow { position: absolute; top: 28px; right: 28px; color: var(--cyan); }
+@media (max-width: 680px) { .social-links { grid-template-columns: 1fr; } }
+
+.store-coming-soon { position: relative; z-index: 1; grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .9rem; }
+
+.js-enabled .site-header[data-animate], .js-enabled .site-header[data-animate].is-visible { transform: translateX(-50%); }

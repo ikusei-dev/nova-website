@@ -26,6 +26,15 @@ const pageCopy = {
   }
 };
 const textTranslations = {
+  "App Store・Google Play版は近日公開": "Coming soon to the App Store and Google Play",
+  "NOVAを開く": "Open NOVA",
+  "ブラウザですぐに始められます。ホーム画面への追加にも対応。": "Start in your browser, or add NOVA to your home screen.",
+  "現在のWeb版は無料で利用できます。": "The current web version is free to use.",
+  "Web版は公開中です。App Store・Google Play版は近日公開予定です。": "The web version is available now. App Store and Google Play versions are coming soon.",
+  "スマートフォンでもパソコンでも、ブラウザから宇宙の学習を始められます。": "Start learning about space in your browser, on your phone or computer.",
+  "Webアプリ / PWA": "Web App / PWA",
+  "宇宙の発見を、SNSでも。": "Discover space with us on social media.",
+  "NOVAの公式アカウントはこちら。": "Follow NOVA's official accounts.",
   "宇宙を、ゲームのように学ぶ。": "Learn Space Like a Game",
   "クイズ、銀河マップ、図鑑、ミッションで、宇宙の知識を楽しく積み重ねる学習アプリ。": "Build your knowledge of space through quizzes, galaxy maps, collections, and missions.",
   "近日公開": "Coming Soon",
