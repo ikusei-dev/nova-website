@@ -3563,3 +3563,16 @@ p {
 .store-coming-soon { position: relative; z-index: 1; grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .9rem; }
 
 .js-enabled .site-header[data-animate], .js-enabled .site-header[data-animate].is-visible { transform: translateX(-50%); }
+
+/* Web app getting-started and installation guide */
+.web-guide-steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.web-guide-steps > li, .install-guide-grid > article { border: 1px solid var(--line); border-radius: 24px; padding: 28px; background: rgba(121,223,255,.035); }
+.web-guide-steps h3, .install-guide-grid h3 { margin: 12px 0 18px; font-size: 1.25rem; }
+.web-guide-steps p, .install-guide-grid li, .guide-notes { color: var(--muted); line-height: 1.9; }
+.install-heading { margin-top: 88px; }
+.install-guide-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.install-guide-grid ol { padding-left: 1.5em; }
+.install-guide-grid li + li { margin-top: 16px; }
+.guide-action { display: flex; justify-content: center; margin-top: 28px; }
+.guide-notes { max-width: 800px; margin: 28px auto 0; font-size: .88rem; }
+@media (max-width: 680px) { .web-guide-steps, .install-guide-grid { grid-template-columns: 1fr; } .install-heading { margin-top: 56px; } }
