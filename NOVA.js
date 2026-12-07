@@ -8,6 +8,7 @@
     const location = link.closest(".site-header") ? "header"
       : link.closest(".hero-actions") ? "hero"
       : link.closest(".download-section") ? "download"
+      : link.closest("#web-guide") ? "guide"
       : link.closest(".site-footer") ? "footer" : "other";
     const sameTab = event.type === "click" && event.button === 0 &&
       !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
@@ -65,6 +66,25 @@ const pageCopy = {
   }
 };
 const textTranslations = {
+  "Web版の使い方": "How to use the web app",
+  "3ステップで、宇宙の学習を始めよう。": "Start exploring space in three steps.",
+  "下のボタンからWeb版を開きます。インストールせずに始められます。": "Open the web app with the button below. No installation is needed.",
+  "クイズに挑戦": "Try a quiz",
+  "興味のあるテーマを選んで、宇宙のクイズに挑戦しましょう。": "Choose a topic that interests you and try a space quiz.",
+  "学びを振り返る": "Review your learning",
+  "図鑑で知識を深め、学習記録や銀河マップで進み具合を確認できます。": "Explore the collection and check your progress in your learning records and galaxy map.",
+  "ホーム画面から、すぐにNOVA。": "Open NOVA from your home screen.",
+  "先にWeb版を開き、その画面をホーム画面に追加してください。": "Open the web app first, then add that page to your home screen.",
+  "SafariでWeb版のNOVAを開きます。": "Open the NOVA web app in Safari.",
+  "共有メニューから「ホーム画面に追加」を選びます。": "Choose Add to Home Screen from the Share menu.",
+  "「Webアプリとして開く」が表示されたらオンにし、「追加」を押します。": "If Open as Web App appears, turn it on, then tap Add.",
+  "ChromeでWeb版のNOVAを開きます。": "Open the NOVA web app in Chrome.",
+  "右上の「⋮」から「ホーム画面に追加」または「アプリをインストール」を選びます。": "From the top-right menu (⋮), choose Add to Home screen or Install app.",
+  "画面の案内に沿って「インストール」または「追加」を押します。": "Follow the prompts and tap Install or Add.",
+  "追加するWeb版を開く": "Open the web app to add it",
+  "端末やブラウザのバージョンによって、メニュー名や表示位置が異なる場合があります。": "Menu names and positions may vary by device and browser version.",
+  "Instagramなどのアプリ内で開いている場合は、SafariまたはChromeで開き直してください。": "If you opened this inside an app such as Instagram, reopen it in Safari or Chrome.",
+  "使い方・ホーム画面に追加": "How to use / Add to home screen",
   "App Store・Google Play版は近日公開": "Coming soon to the App Store and Google Play",
   "NOVAを開く": "Open NOVA",
   "ブラウザですぐに始められます。ホーム画面への追加にも対応。": "Start in your browser, or add NOVA to your home screen.",
