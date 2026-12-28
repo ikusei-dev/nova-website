@@ -3576,3 +3576,120 @@ p {
 .guide-action { display: flex; justify-content: center; margin-top: 28px; }
 .guide-notes { max-width: 800px; margin: 28px auto 0; font-size: .88rem; }
 @media (max-width: 680px) { .web-guide-steps, .install-guide-grid { grid-template-columns: 1fr; } .install-heading { margin-top: 56px; } }
+
+/* Space Science Articles showcase */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.article-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(24px, 3.2vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 24% 0%, rgba(121, 223, 255, 0.12), transparent 15rem),
+    radial-gradient(circle at 88% 92%, rgba(154, 134, 255, 0.1), transparent 13rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.025));
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(26px) saturate(150%);
+  transition:
+    transform var(--interaction-duration) var(--motion-premium),
+    border-color var(--interaction-duration) var(--motion-premium),
+    box-shadow var(--interaction-duration) var(--motion-premium);
+}
+
+.article-card:hover {
+  border-color: rgba(121, 223, 255, 0.36);
+  box-shadow:
+    0 36px 96px rgba(0, 0, 0, 0.42),
+    0 0 60px rgba(121, 223, 255, 0.12);
+  transform: translateY(-6px);
+}
+
+.article-meta {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 28px;
+  padding: 0 12px;
+  border: 1px solid rgba(121, 223, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(121, 223, 255, 0.08);
+  color: var(--cyan);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.article-card h3 {
+  margin: 14px 0 10px;
+  font-size: clamp(1.18rem, 2vw, 1.38rem);
+  line-height: 1.38;
+}
+
+.article-card p {
+  margin: 0;
+  color: rgba(215, 222, 235, 0.76);
+  font-size: 0.94rem;
+  line-height: 1.72;
+}
+
+.article-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  color: var(--cyan);
+  font-size: 0.9rem;
+  font-weight: 800;
+  transition: color var(--interaction-duration-fast) var(--motion-premium), transform var(--interaction-duration-fast) var(--motion-premium);
+}
+
+.article-card:hover .article-link,
+.article-link:hover {
+  color: #b7efff;
+}
+
+.article-link:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.articles-note {
+  margin: 20px auto 0;
+  text-align: center;
+  color: rgba(215, 222, 235, 0.68);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.articles-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 680px) {
+  .articles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-card,
+  .article-link {
+    transition: none;
+  }
+
+  .article-card:hover {
+    transform: none;
+  }
+}

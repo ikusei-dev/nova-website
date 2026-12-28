@@ -1,12 +1,13 @@
 // Count only intentional visits from this homepage to the NOVA web app.
 (() => {
-  const appUrl = "https://space-nova-pwa.netlify.app/";
+  const appUrl = "https://space-nova-pwa.netlify.app/app.html";
   function trackAppOpen(event) {
     if (event.defaultPrevented || (event.type === "auxclick" && event.button !== 1)) return;
     const link = event.target.closest?.("a[href]");
     if (!link || link.href !== appUrl || typeof window.gtag !== "function") return;
     const location = link.closest(".site-header") ? "header"
       : link.closest(".hero-actions") ? "hero"
+      : link.closest(".articles-section") ? "articles"
       : link.closest(".download-section") ? "download"
       : link.closest("#web-guide") ? "guide"
       : link.closest(".site-footer") ? "footer" : "other";
@@ -87,6 +88,27 @@ const textTranslations = {
   "使い方・ホーム画面に追加": "How to use / Add to home screen",
   "App Store・Google Play版は近日公開": "Coming soon to the App Store and Google Play",
   "NOVAを開く": "Open NOVA",
+  "読み物": "Articles",
+  "宇宙を読む": "Read Articles (JP)",
+  "宇宙の「なぜ？」を、記事で読み解く。": "Explore the \"Why?\" of the Universe.",
+  "NASA・JAXA・ESA・国立天文台などの一次資料に沿って解説する読みものポータル（全10記事）を公開しています。記事で仕組みを理解し、学習アプリ「NOVA」のクイズ・銀河マップ・図鑑で知識を定着させましょう。": "Our reading portal features 10 space science articles based on primary sources from NASA, JAXA, ESA, and NAOJ. Build deep understanding through articles, then reinforce it with quizzes, galaxy maps, and collections in the NOVA learning app.",
+  "月・地球の科学 · 約5分": "Moon & Earth Science · ~5 min",
+  "月の満ち欠けと月食のしくみ": "Moon Phases and Lunar Eclipses",
+  "三日月や満月が周期的に移り変わる理由を、公転周期（27.3日）と朔望月（29.5日）の違い、月の軌道の傾き、月食との違いから詳しく解説します。": "Learn why lunar phases cycle through crescents and full moons, from orbital vs. synodic periods (27.3 vs. 29.5 days) to orbital tilt and lunar eclipses.",
+  "惑星探査 · 約5分": "Planetary Exploration · ~5 min",
+  "火星はなぜ赤い？最新探査と水": "Why Is Mars Red? Latest Missions & Water",
+  "火星が赤く輝く化学的理由から、希薄な二酸化炭素の大気、太陽系最大の火山オリンポス山、液体の水の痕跡を追う探査機まで詳しく解説します。": "Explore why Mars appears red, its thin CO₂ atmosphere, Olympus Mons, and missions like Perseverance and JAXA's MMX searching for signs of water.",
+  "相対論と極限天体 · 約6分": "Relativity & Extreme Objects · ~6 min",
+  "ブラックホールの正体と観測": "Inside Black Holes and EHT Observations",
+  "光さえ脱出できないブラックホールの仕組み、事象の地平面、M87*といて座A*の初撮影、重力に関するよくある誤解を解説します。": "Understand event horizons, how the Event Horizon Telescope imaged M87* and Sagittarius A*, and common myths about black hole gravity.",
+  "太陽系外惑星 · 約6分": "Exoplanets · ~6 min",
+  "太陽系外惑星とハビタブルゾーン": "Exoplanets and the Habitable Zone",
+  "眩しい恒星のそばにある系外惑星をどうやって見つけるのか？トランジット法や視線速度法、ハビタブルゾーンの意味と限界を解説します。": "Discover how astronomers find exoplanets via transit and radial velocity methods, and what the habitable zone really means.",
+  "記事を読む →": "Read Article (JP) →",
+  "※ 解説記事は現在日本語で公開しています。": "Note: Space science articles are currently available in Japanese only.",
+  "すべての記事を読む（全10記事）": "Read All 10 Articles (JP)",
+  "学習アプリを開く": "Open Learning App",
+  "宇宙の読みもの": "Space Articles (JP)",
   "ブラウザですぐに始められます。ホーム画面への追加にも対応。": "Start in your browser, or add NOVA to your home screen.",
   "現在のWeb版は無料で利用できます。": "The current web version is free to use.",
   "Web版は公開中です。App Store・Google Play版は近日公開予定です。": "The web version is available now. App Store and Google Play versions are coming soon.",
