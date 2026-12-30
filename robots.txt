@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /_archive/
+Disallow: /AGENTS.md
+Disallow: /DEVELOPMENT_PLAN.md
+
+Sitemap: https://space-nova.netlify.app/sitemap.xml

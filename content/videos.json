@@ -1,0 +1,120 @@
+{
+  "channel": {
+    "name": "宇宙船NOVA 宇宙科学と探査",
+    "handle": "@nova_space_journey",
+    "channelId": "UCbubg_P68MzVouo-iExwV9Q",
+    "url": "https://www.youtube.com/@nova_space_journey"
+  },
+  "videos": [
+    {
+      "id": "nova-channel-main",
+      "youtubeId": "",
+      "title": "宇宙船NOVA 公式YouTubeチャンネル",
+      "description": "太陽系の惑星からブラックホール、深宇宙の果てまで、一次情報をもとに映像でわかりやすく解説しています。",
+      "url": "https://www.youtube.com/@nova_space_journey",
+      "category": "features",
+      "publishedAt": "2026-12-28",
+      "status": "published"
+    },
+    {
+      "id": "parker-solar-probe",
+      "youtubeId": "DrWGvVBn85E",
+      "title": "太陽に触れた探査機は、なぜ溶けなかったのか？｜パーカー・ソーラー・プローブ",
+      "description": "NASAの太陽探査機パーカー・ソーラー・プローブがコロナの高温環境を耐え抜く熱シールドと軌道設計の秘密を解説します。",
+      "url": "https://www.youtube.com/watch?v=DrWGvVBn85E",
+      "category": "rockets-tech",
+      "publishedAt": "2026-12-29",
+      "status": "published"
+    },
+    {
+      "id": "gaia-black-hole",
+      "youtubeId": "qyTrK07QVd4",
+      "title": "地球から約650光年。見えないブラックホールをどうやって見つけたのか？",
+      "description": "光を放たない単独・連星ブラックホールを、伴星の動きの精密観測から特定する天文学の手法を追います。",
+      "url": "https://www.youtube.com/watch?v=qyTrK07QVd4",
+      "category": "black-holes",
+      "publishedAt": "2026-12-28",
+      "status": "published"
+    },
+    {
+      "id": "mars-ancient-water",
+      "youtubeId": "v45vXiiuYaY",
+      "title": "火星の水はどこへ消えたのか？NASAの探査車が発見した37億年前の波の跡",
+      "description": "ゲール・クレーターの波紋構造や粘土鉱物から読み解く古代火星の水環境と散逸のメカニズムを解説します。",
+      "url": "https://www.youtube.com/watch?v=v45vXiiuYaY",
+      "category": "space-exploration",
+      "publishedAt": "2026-12-27",
+      "status": "published"
+    },
+    {
+      "id": "titan-dragonfly",
+      "youtubeId": "ejPH7s9jvdM",
+      "title": "なぜ−179℃の世界に雨が降るのか？土星の衛星タイタンに迫る",
+      "description": "濃い窒素大気とメタンの海を持つ衛星タイタン、そしてNASAの回転翼型探査機ドラゴンフライの挑戦を紹介します。",
+      "url": "https://www.youtube.com/watch?v=ejPH7s9jvdM",
+      "category": "solar-system",
+      "publishedAt": "2026-12-26",
+      "status": "published"
+    },
+    {
+      "id": "jwst-first-stars",
+      "youtubeId": "vZUuVmKiZag",
+      "title": "宇宙で最初に誕生した星とは？ジェームズ・ウェッブが迫る宇宙誕生の謎",
+      "description": "赤外線観測によって初期宇宙の銀河や初代星（種族III）の痕跡を探るJWSTの観測成果を解説します。",
+      "url": "https://www.youtube.com/watch?v=vZUuVmKiZag",
+      "category": "cosmology",
+      "publishedAt": "2026-12-23",
+      "status": "published"
+    },
+    {
+      "id": "slim-lunar-mantle",
+      "youtubeId": "LssOhxmSn_0",
+      "title": "SLIMが月のマントルの岩石を世界で初めて発見",
+      "description": "JAXAの小型月着陸実証機SLIMによる高精度着陸と、月の起源に迫るかんらん石の分光観測成果を紹介します。",
+      "url": "https://www.youtube.com/watch?v=LssOhxmSn_0",
+      "category": "latest-news",
+      "publishedAt": "2026-12-26",
+      "status": "published"
+    },
+    {
+      "id": "bennu-samples",
+      "youtubeId": "B6TTcvgClIY",
+      "title": "小惑星ベンヌに生命のエネルギー分子の核があった",
+      "description": "OSIRIS-RExが持ち帰った小惑星ベンヌの試料解析から見つかった有機分子と太陽系初期の化学環境を解説します。",
+      "url": "https://www.youtube.com/watch?v=B6TTcvgClIY",
+      "category": "latest-news",
+      "publishedAt": "2026-12-27",
+      "status": "published"
+    },
+    {
+      "id": "hayabusa2-ion-engine",
+      "youtubeId": "CtFhN4yggk4",
+      "title": "日本の探査機がエンジン故障！しかし、驚きの方法で再び作動",
+      "description": "JAXA「はやぶさ」「はやぶさ2」に搭載されたイオンエンジンの仕組みと宇宙機運用の工夫を紹介します。",
+      "url": "https://www.youtube.com/watch?v=CtFhN4yggk4",
+      "category": "rockets-tech",
+      "publishedAt": "2026-12-25",
+      "status": "published"
+    },
+    {
+      "id": "uranus-axial-tilt",
+      "youtubeId": "ci4WI7qHrZ0",
+      "title": "横倒しのまま太陽を回る惑星、天王星",
+      "description": "約98度傾いた自転軸と極端な季節変化を持つ氷惑星・天王星の謎を解説します。",
+      "url": "https://www.youtube.com/watch?v=ci4WI7qHrZ0",
+      "category": "solar-system",
+      "publishedAt": "2026-12-24",
+      "status": "published"
+    },
+    {
+      "id": "andromeda-collision",
+      "youtubeId": "9brzl5YYGe4",
+      "title": "アンドロメダ銀河は本当にぶつかるのか？",
+      "description": "天の川銀河とアンドロメダ銀河の接近速度や将来の銀河合体シミュレーションについて解説します。",
+      "url": "https://www.youtube.com/watch?v=9brzl5YYGe4",
+      "category": "stars-galaxies",
+      "publishedAt": "2026-12-21",
+      "status": "published"
+    }
+  ]
+}

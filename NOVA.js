@@ -43,7 +43,7 @@
 document.documentElement.classList.add("js-enabled");
 
 const canvas = document.getElementById("spaceCanvas");
-const ctx = canvas.getContext("2d");
+const ctx = canvas ? canvas.getContext("2d") : null;
 let stars = [];
 let width = 0;
 let height = 0;
@@ -52,19 +52,71 @@ let pointerX = 0;
 let pointerY = 0;
 let scrollShift = 0;
 let scrollFrame = null;
+let pointerFrame = null;
+let lastLightboxTrigger = null;
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const languageStorageKey = "nova-language";
 const localizedTextNodes = [];
 const localizedAttributes = [];
-const pageCopy = {
-  ja: {
-    title: "NOVA | 宇宙を、ゲームのように学ぶ。",
-    description: "宇宙を、ゲームのように学ぶ。クイズ・銀河マップ・図鑑・ミッションで楽しく宇宙を学べる学習アプリ。"
+const localizedHtmlNodes = [];
+const pageCopyMap = {
+  home: {
+    ja: {
+      title: "NOVA | 宇宙を、ゲームのように学ぶ。",
+      description: "宇宙を、ゲームのように学ぶ。クイズ・銀河マップ・図鑑・ミッションで楽しく宇宙を学べる学習アプリ。"
+    },
+    en: {
+      title: "NOVA | Learn Space Like a Game",
+      description: "Learn space like a game. Explore the universe through quizzes, galaxy maps, collections, and missions."
+    }
   },
-  en: {
-    title: "NOVA | Learn Space Like a Game",
-    description: "Learn space like a game. Explore the universe through quizzes, galaxy maps, collections, and missions."
+  privacy: {
+    ja: {
+      title: "Privacy Policy | NOVA",
+      description: "NOVAのプライバシーポリシーです。学習データ、アクセス解析、アプリ内課金、データ管理について説明します。"
+    },
+    en: {
+      title: "Privacy Policy | NOVA",
+      description: "NOVA Privacy Policy explaining learning data, analytics, in-app purchases, and data management."
+    }
+  },
+  terms: {
+    ja: {
+      title: "Terms of Use | NOVA",
+      description: "NOVAの利用規約です。公式サイトおよびアプリ利用、学習コンテンツ、アプリ内課金について説明します。"
+    },
+    en: {
+      title: "Terms of Use | NOVA",
+      description: "NOVA Terms of Use covering official website and app usage, learning content, and in-app purchases."
+    }
+  },
+  support: {
+    ja: {
+      title: "Support | NOVA",
+      description: "NOVAのサポートページです。Web版の使い方、お問い合わせ、不具合報告、各プラットフォームの公開状況についてご案内します。"
+    },
+    en: {
+      title: "Support | NOVA",
+      description: "NOVA Support page for web app guides, inquiries, bug reports, and platform release status."
+    }
+  },
+  "not-found": {
+    ja: {
+      title: "ページが見つかりません | NOVA",
+      description: "お探しのページは見つかりませんでした。宇宙船NOVA公式サイトのトップページへお戻りください。"
+    },
+    en: {
+      title: "Page Not Found | NOVA",
+      description: "The requested page could not be found. Return to the official NOVA website."
+    }
   }
+};
+const htmlTranslations = {
+  legalContact: 'For privacy inquiries, please contact us via the <a href="support.html">Support page</a>.',
+  termsContact: 'For inquiries regarding these Terms, please contact us via the <a href="support.html">Support page</a>.',
+  supportGuide: 'The NOVA Web App (PWA) is free to use in your browser. <a href="https://space-nova-pwa.netlify.app/app.html">Open the NOVA learning app</a>.',
+  supportContact: 'For inquiries, please contact us at <a href="mailto:zongso1688@gmail.com">zongso1688@gmail.com</a>.',
+  supportStatus: 'The web version is available now, and App Store and Google Play releases are coming soon. Updates are announced on our official website and social channels (<a href="https://www.youtube.com/@nova_space_journey" target="_blank" rel="noopener noreferrer">YouTube</a> and <a href="https://x.com/nova_explore" target="_blank" rel="noopener noreferrer">X</a>).'
 };
 const textTranslations = {
   "Web版の使い方": "How to use the web app",
@@ -115,11 +167,34 @@ const textTranslations = {
   "スマートフォンでもパソコンでも、ブラウザから宇宙の学習を始められます。": "Start learning about space in your browser, on your phone or computer.",
   "Webアプリ / PWA": "Web App / PWA",
   "宇宙の発見を、SNSでも。": "Discover space with us on social media.",
-  "NOVAの公式アカウントはこちら。": "Follow NOVA's official accounts.",
+  "宇宙の最新情報や発見を発信しています。NOVAの公式アカウントはこちら。": "Follow NOVA's official accounts for space discoveries and updates.",
   "宇宙を、ゲームのように学ぶ。": "Learn Space Like a Game",
   "クイズ、銀河マップ、図鑑、ミッションで、宇宙の知識を楽しく積み重ねる学習アプリ。": "Build your knowledge of space through quizzes, galaxy maps, collections, and missions.",
-  "近日公開": "Coming Soon",
-  "App Storeで公開予定": "Planned for release on the App Store",
+  "公式サイトへ戻る": "Back to Official Site",
+  "最終更新日: 2026年12月7日": "Last Updated: December 7, 2026",
+  "NOVAをご利用いただく皆さまのプライバシーを尊重し、取得する情報とその利用方法を分かりやすく説明します。": "We respect your privacy and clearly explain what information NOVA collects and how it is used.",
+  "NOVAでは、学習の進行状況、XP、クイズの結果、達成状況、表示言語設定など、アプリおよび公式サイトの体験に必要なデータを端末内やブラウザのローカルストレージ等に保存する場合があります。": "NOVA may store learning progress, XP, quiz results, achievements, and display preferences such as language settings locally on your device or in browser local storage.",
+  "取得・保存した情報は、学習状況の表示、進捗管理、サイトの表示設定維持、体験の改善、不具合対応のために使用します。": "Stored information is used to display learning progress, manage study status, preserve site preferences, improve the experience, and troubleshoot issues.",
+  "公式サイトでは、利用状況の把握と改善のために Google Analytics 4 を利用しています。アクセス数やWebアプリへの遷移計測のためにCookie等を使用する場合がありますが、個人を特定する情報は収集しません。ブラウザの設定やアドオンにより収集を無効にできます。": "The official website uses Google Analytics 4 to understand usage and improve the site. Cookies or similar technologies may be used to measure visits and web app navigation without collecting personally identifiable information. You can disable tracking through your browser settings or add-ons.",
+  "現在のWeb版は無料で利用できます。今後のアプリ版でアプリ内課金が提供される場合、購入処理はApple App StoreまたはGoogle Playを通じて行われ、NOVAがクレジットカード情報を直接取得することはありません。": "The current web version is free to use. If in-app purchases are offered in future mobile releases, transactions are processed through the Apple App Store or Google Play, and NOVA never directly collects credit card details.",
+  "法令で必要な場合を除き、個人を特定できる情報を第三者へ販売または提供することはありません。": "Except as required by law, we do not sell or share personally identifiable information with third parties.",
+  "保存される情報を適切に管理し、不正アクセスや紛失を防ぐために合理的な安全対策を行います。": "We manage stored data appropriately and apply reasonable safeguards to prevent unauthorized access or loss.",
+  "お子さまが利用する場合は、保護者の方が内容を確認し、必要に応じて利用を管理してください。": "If children use NOVA, parents or guardians should review the content and supervise usage as needed.",
+  "NOVA公式サイトおよびアプリをご利用いただく前に、本利用規約をご確認ください。": "Please review these Terms of Use before using the NOVA official website and apps.",
+  "NOVAは、宇宙に関する知識を楽しく学ぶための学習プロジェクトおよびアプリです。利用者は、本規約に同意したうえで公式サイトおよびアプリを利用するものとします。": "NOVA is a space learning project and app designed to make learning about the universe enjoyable. By using the official website or app, you agree to these Terms.",
+  "掲載される宇宙科学・天文学・宇宙探査等の学習内容は、信頼できる情報源に基づき分かりやすさを重視して作成しています。内容の正確性には配慮しますが、科学的知見の更新等に伴い常に完全・最新であることを保証するものではありません。": "Learning materials on space science, astronomy, and exploration are created for clarity based on reliable sources. While we strive for accuracy, we cannot guarantee that all content is always complete or up to date as scientific knowledge evolves.",
+  "現在のWeb版は無料で利用できます。今後のアプリ版でアプリ内課金が提供される場合、購入、請求、返金はApple App StoreまたはGoogle Playの規約に従って処理されます。": "The current web version is free to use. If in-app purchases are offered in future app releases, purchases, billing, and refunds are handled under Apple App Store or Google Play terms.",
+  "不正アクセス、複製、改変、迷惑行為、法令に違反する利用、NOVAの運営を妨げる行為は禁止します。": "Unauthorized access, copying, modification, harassment, unlawful use, or interference with NOVA operations is prohibited.",
+  "NOVAの利用により生じた損害について、運営者は法令で認められる範囲で責任を負いません。": "To the extent permitted by law, the operator is not liable for damages arising from the use of NOVA.",
+  "本規約は、必要に応じて変更される場合があります。変更後の内容は、ウェブサイトまたはアプリ内でお知らせします。": "These Terms may be updated as necessary. Updates will be announced on the website or within the app.",
+  "NOVAに関するご質問、Web版の使い方、不具合報告、お問い合わせはこちらをご確認ください。": "Find answers to common questions, web app guides, bug reporting instructions, and contact details for NOVA.",
+  "Web版のご利用・よくある質問": "Using the Web App & FAQ",
+  "お問い合わせ": "Contact",
+  "不具合報告": "Bug Reports",
+  "不具合を見つけた場合は、利用端末、OSバージョン、ブラウザまたはアプリの種類、発生した画面と状況を添えてご連絡ください。": "If you encounter an issue, please include your device model, OS version, browser or app type, the screen where it occurred, and a description of the problem.",
+  "公開状況・最新情報": "Release Status & Updates",
+  "ページが見つかりません": "Page Not Found",
+  "お探しのページは移動または削除されたか、URLが変更された可能性があります。": "The page you are looking for may have been moved, deleted, or had its URL changed.",
   "宇宙の知識を、楽しく積み重ねる。": "Build your space knowledge, one step at a time.",
   "NOVAは、クイズ、銀河マップ、図鑑、ミッションを通して、宇宙の知識を楽しく積み重ねられる学習アプリです。": "NOVA is a learning app that helps you build space knowledge through quizzes, galaxy maps, collections, and missions.",
   "最初の一歩を、もっと美しく。": "Make the first step more beautiful.",
@@ -209,9 +284,7 @@ const textTranslations = {
   "どんな分野を学べますか？": "What fields can I learn?",
   "太陽系、銀河、探査、宇宙開発、未来技術まで学べます。": "You can learn about the solar system, galaxies, exploration, space development, and future technologies.",
   "料金はかかりますか？": "Will NOVA cost money?",
-  "料金は公開時にApp Storeでお知らせします。": "Pricing will be announced on the App Store when NOVA is released.",
   "いつ公開されますか？": "When will NOVA be released?",
-  "現在準備中です。公開日は決まり次第お知らせします。": "NOVA is currently in preparation. The release date will be announced once it is decided.",
   "公開後も、NOVAの宇宙は広がり続けます。": "Even after launch, NOVA's universe will continue to expand.",
   "宇宙への旅を、NOVAから。": "Begin your space journey.",
   "閉じる": "Close"
@@ -250,7 +323,7 @@ function collectLocalizedText() {
     {
       acceptNode(node) {
         const parent = node.parentElement;
-        if (!parent || parent.closest("script, style")) return NodeFilter.FILTER_REJECT;
+        if (!parent || parent.closest("script, style, [data-i18n-html]")) return NodeFilter.FILTER_REJECT;
 
         const key = node.nodeValue.trim();
         return textTranslations[key] ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
@@ -270,6 +343,19 @@ function collectLocalizedText() {
       suffix: value.match(/\s*$/)[0]
     });
   }
+}
+
+function collectLocalizedHtml() {
+  document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+    const key = element.dataset.i18nHtml;
+    if (key && htmlTranslations[key]) {
+      localizedHtmlNodes.push({
+        element,
+        ja: element.innerHTML,
+        en: htmlTranslations[key]
+      });
+    }
+  });
 }
 
 function collectLocalizedAttributes() {
@@ -307,6 +393,8 @@ function updateLightboxTriggerLabels() {
 
 function setLanguage(language, shouldStore = true) {
   const activeLanguage = language === "en" ? "en" : "ja";
+  const pageKey = document.body.dataset.page || "home";
+  const pageCopy = pageCopyMap[pageKey] || pageCopyMap.home;
   const copy = pageCopy[activeLanguage];
   document.documentElement.lang = activeLanguage;
   document.title = copy.title;
@@ -318,6 +406,10 @@ function setLanguage(language, shouldStore = true) {
 
   localizedTextNodes.forEach(({ node, ja, en, prefix, suffix }) => {
     node.nodeValue = `${prefix}${activeLanguage === "en" ? en : ja}${suffix}`;
+  });
+
+  localizedHtmlNodes.forEach(({ element, ja, en }) => {
+    element.innerHTML = activeLanguage === "en" ? en : ja;
   });
 
   localizedAttributes.forEach(({ element, attribute, ja, en }) => {
@@ -334,6 +426,7 @@ function setLanguage(language, shouldStore = true) {
 
 function initializeLanguageToggle() {
   collectLocalizedText();
+  collectLocalizedHtml();
   collectLocalizedAttributes();
   setLanguage(getStoredLanguage(), false);
 
@@ -345,6 +438,8 @@ function initializeLanguageToggle() {
 }
 
 function resizeCanvas() {
+  if (!canvas || !ctx) return;
+
   width = window.innerWidth;
   height = window.innerHeight;
   pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -365,6 +460,8 @@ function resizeCanvas() {
 }
 
 function drawStars() {
+  if (!canvas || !ctx) return;
+
   ctx.clearRect(0, 0, width, height);
 
   const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
@@ -567,9 +664,12 @@ function setupLightboxTriggers() {
 }
 
 function openLightbox(trigger) {
+  if (!lightbox || !lightboxImage) return;
+
   const image = trigger.dataset.image;
   if (!image) return;
 
+  lastLightboxTrigger = trigger;
   lightboxImage.src = image;
   lightboxImage.alt = trigger.dataset.title || "NOVA screenshot";
   lightboxTitle.textContent = trigger.dataset.title || "";
@@ -578,14 +678,24 @@ function openLightbox(trigger) {
   lightbox.classList.add("is-open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.classList.add("lightbox-open");
+
+  const closeButton = lightbox.querySelector(".lightbox-close");
+  if (closeButton) {
+    closeButton.focus();
+  }
 }
 
 function closeLightbox() {
-  if (!lightbox.classList.contains("is-open")) return;
+  if (!lightbox || !lightbox.classList.contains("is-open")) return;
 
   lightbox.classList.remove("is-open");
   lightbox.setAttribute("aria-hidden", "true");
   document.body.classList.remove("lightbox-open");
+
+  if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === "function") {
+    lastLightboxTrigger.focus();
+  }
+  lastLightboxTrigger = null;
 }
 
 function updateJourneyGlow() {
@@ -749,9 +859,14 @@ function requestScrollUpdate() {
 }
 
 function handlePointerMove(event) {
-  pointerX = (event.clientX / Math.max(width, 1) - 0.5) * 2;
-  pointerY = (event.clientY / Math.max(height, 1) - 0.5) * 2;
-  updateParallax();
+  pointerX = (event.clientX / Math.max(width || window.innerWidth, 1) - 0.5) * 2;
+  pointerY = (event.clientY / Math.max(height || window.innerHeight, 1) - 0.5) * 2;
+  if (pointerFrame) return;
+
+  pointerFrame = requestAnimationFrame(() => {
+    updateParallax();
+    pointerFrame = null;
+  });
 }
 
 function updateHeroPhoneTilt(event) {
@@ -859,13 +974,6 @@ document.addEventListener("click", (event) => {
 
   resetTouchAnchorGesture({ pointerId: touchAnchorGesture.pointerId });
 
-  const disabledTarget = event.target.closest(".disabled-cta");
-  if (disabledTarget) {
-    event.preventDefault();
-    event.stopPropagation();
-    return;
-  }
-
   const closeTarget = event.target.closest("[data-lightbox-close]");
   if (closeTarget) {
     closeLightbox();
@@ -878,6 +986,22 @@ document.addEventListener("click", (event) => {
   }
 });
 document.addEventListener("keydown", (event) => {
+  if (lightbox && lightbox.classList.contains("is-open") && event.key === "Tab") {
+    const focusables = lightbox.querySelectorAll("button, [href], [tabindex]:not([tabindex='-1'])");
+    if (focusables.length) {
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    return;
+  }
+
   const trigger = event.target.closest("[data-lightbox]");
   if (trigger && (event.key === "Enter" || event.key === " ")) {
     event.preventDefault();
