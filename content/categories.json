@@ -1,0 +1,76 @@
+{
+  "categories": [
+    {
+      "id": "latest-news",
+      "slug": "latest-news",
+      "name": "最新ニュース",
+      "nameEn": "Latest News",
+      "group": "news",
+      "description": "宇宙探査ミッション、天文観測の最新成果、ロケット打ち上げなど、一次情報に基づく宇宙の最新トピックを届けます。",
+      "order": 1
+    },
+    {
+      "id": "solar-system",
+      "slug": "solar-system",
+      "name": "太陽系・惑星",
+      "nameEn": "Solar System & Planets",
+      "group": "science",
+      "description": "月・地球の現象から太陽系の惑星分類、太陽風と磁気圏まで、身近な宇宙の仕組みを科学的に解説します。",
+      "order": 2
+    },
+    {
+      "id": "stars-galaxies",
+      "slug": "stars-galaxies",
+      "name": "恒星・銀河",
+      "nameEn": "Stars & Galaxies",
+      "group": "science",
+      "description": "星雲での星の誕生から超新星爆発、太陽系外惑星とハビタブルゾーンまで、恒星と銀河の物理に迫ります。",
+      "order": 3
+    },
+    {
+      "id": "black-holes",
+      "slug": "black-holes",
+      "name": "ブラックホール",
+      "nameEn": "Black Holes",
+      "group": "science",
+      "description": "事象の地平面、重力レンズ、イベント・ホライズン・テレスコープ（EHT）の観測成果など極限の天体を解説します。",
+      "order": 4
+    },
+    {
+      "id": "cosmology",
+      "slug": "cosmology",
+      "name": "宇宙論",
+      "nameEn": "Cosmology",
+      "group": "science",
+      "description": "宇宙の大規模構造、ダークマター、宇宙の膨張と起源など、宇宙全体の成り立ちを探る理論と観測を整理します。",
+      "order": 5
+    },
+    {
+      "id": "space-exploration",
+      "slug": "space-exploration",
+      "name": "宇宙探査",
+      "nameEn": "Space Exploration",
+      "group": "exploration",
+      "description": "火星探査機や小惑星サンプルリターン、月面探査計画など、人類の宇宙探査ミッションの現在地を紹介します。",
+      "order": 6
+    },
+    {
+      "id": "rockets-tech",
+      "slug": "rockets-tech",
+      "name": "ロケット・宇宙技術",
+      "nameEn": "Rockets & Space Tech",
+      "group": "exploration",
+      "description": "推進システム、宇宙望遠鏡、軌道力学、宇宙環境利用など、宇宙を切り拓く工学とテクノロジーを解説します。",
+      "order": 7
+    },
+    {
+      "id": "features",
+      "slug": "features",
+      "name": "特集",
+      "nameEn": "Features",
+      "group": "features",
+      "description": "大型ミッションや天文イベント、宇宙学習の歩き方をテーマ別に深掘りするNOVA編集部の特集記事です。",
+      "order": 8
+    }
+  ]
+}

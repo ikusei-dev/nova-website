@@ -1,0 +1,95 @@
+{
+  "siteName": "宇宙船NOVA",
+  "siteShortName": "NOVA",
+  "tagline": "宇宙科学・宇宙探査を、一次情報からわかりやすく。",
+  "description": "宇宙船NOVA公式サイトは、最新ニュース・宇宙科学の解説・宇宙探査・特集記事・YouTube動画・学習アプリを統合した宇宙科学総合メディアです。",
+  "initialReleaseDate": null,
+  "baseUrl": "https://space-nova.netlify.app",
+  "pwaUrl": "https://space-nova-pwa.netlify.app",
+  "pwaAppUrl": "https://space-nova-pwa.netlify.app/app.html",
+  "gaMeasurementId": "G-BCL8Q9KKXL",
+  "contactEmail": "zongso1688@gmail.com",
+  "defaultOgImage": "/images/optimized/og-image.jpg",
+  "social": {
+    "youtube": {
+      "label": "YouTube",
+      "handle": "@nova_space_journey",
+      "url": "https://www.youtube.com/@nova_space_journey",
+      "description": "宇宙ツアーや科学解説動画を配信中"
+    },
+    "instagram": {
+      "label": "Instagram",
+      "handle": "@nova_space_journey",
+      "url": "https://www.instagram.com/nova_space_journey/",
+      "description": "宇宙のビジュアル・豆知識を発信"
+    },
+    "tiktok": {
+      "label": "TikTok",
+      "handle": "@nova_space_journey",
+      "url": "https://www.tiktok.com/@nova_space_journey",
+      "description": "ショート動画で宇宙をわかりやすく紹介"
+    },
+    "x": {
+      "label": "X",
+      "handle": "@nova_explore",
+      "url": "https://x.com/nova_explore",
+      "description": "最新の宇宙トピック・更新情報を発信"
+    }
+  },
+  "ads": {
+    "enabled": false,
+    "provider": "adsense",
+    "clientId": "ca-pub-5751945596239031",
+    "verification": {
+      "enabled": false,
+      "clientId": "ca-pub-5751945596239031",
+      "adsTxtEnabled": false
+    },
+    "excludePageTypes": ["search", "not-found", "legal", "support"],
+    "note": "Phase 1では審査用コード（verification）と広告表示（enabled）を分離し、現在は両方falseで一般利用者・クローラーへの空枠・不要通信を抑止しています。",
+    "slots": {
+      "topList": {
+        "enabled": false,
+        "pageTypes": ["home"],
+        "position": "トップページの記事一覧内",
+        "slotId": "",
+        "format": "fluid"
+      },
+      "sidebar": {
+        "enabled": false,
+        "pageTypes": ["home", "category", "article", "search"],
+        "position": "PC版サイドバー",
+        "slotId": "",
+        "format": "rectangle"
+      },
+      "articleInBody": {
+        "enabled": false,
+        "pageTypes": ["article"],
+        "position": "記事本文内",
+        "slotId": "",
+        "format": "in-article"
+      },
+      "articleBottom": {
+        "enabled": false,
+        "pageTypes": ["article"],
+        "position": "記事下部",
+        "slotId": "",
+        "format": "auto"
+      },
+      "categoryList": {
+        "enabled": false,
+        "pageTypes": ["category"],
+        "position": "カテゴリ別記事一覧",
+        "slotId": "",
+        "format": "fluid"
+      }
+    }
+  },
+  "recommendedSlugs": [
+    "black-holes-and-gravity",
+    "mars-exploration",
+    "exoplanets-and-habitable-zone",
+    "moon-phases",
+    "asteroid-sample-return"
+  ]
+}

@@ -1,0 +1,36 @@
+# Block internal governance docs, archives, and build config from public access
+/AGENTS.md /404.html 404!
+/DEVELOPMENT_PLAN.md /404.html 404!
+/_archive/* /404.html 404!
+/content/* /404.html 404!
+/scripts/* /404.html 404!
+/build.sh /404.html 404!
+/netlify.toml /404.html 404!
+/.gitignore /404.html 404!
+/*.md /404.html 404!
+/*.pdf /404.html 404!
+/*.docx /404.html 404!
+
+# Preserve legacy entry URLs
+/NOVA.html / 301!
+/NOVA / 301!
+/nova / 301!
+/images/og-image.png /images/optimized/og-image.jpg 301!
+
+# Keep the page aliases and image URLs of the pre-SSG website working.
+/index.html / 301!
+/privacy /privacy.html 301!
+/terms /terms.html 301!
+/support /support.html 301!
+/images/NOVA.png /images/optimized/NOVA-128.png 301!
+/images/images:og-image.png /images/optimized/og-image.jpg 301!
+/images/ArchiveView.png /images/optimized/ArchiveView-660.jpg 301!
+/images/FocusTimerView.png /images/optimized/FocusTimerView-660.jpg 301!
+/images/GalaxyView.png /images/optimized/GalaxyView-660.jpg 301!
+/images/HomeView.png /images/optimized/HomeView-660.jpg 301!
+/images/IntroView.png /images/optimized/IntroView-660.jpg 301!
+/images/LaunchView.png /images/optimized/LaunchView-660.jpg 301!
+/images/MissionView.png /images/optimized/MissionView-660.jpg 301!
+/images/ProfileView.png /images/optimized/ProfileView-660.jpg 301!
+/images/QuizView.png /images/optimized/QuizView-660.jpg 301!
+/images/StatsView.png /images/optimized/StatsView-660.jpg 301!

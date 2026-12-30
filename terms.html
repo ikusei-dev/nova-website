@@ -1,45 +1,71 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BCL8Q9KKXL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-BCL8Q9KKXL');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terms of Use | NOVA</title>
-  <meta name="description" content="NOVAの利用規約です。アプリ利用、学習コンテンツ、アプリ内課金について説明します。">
+  <meta name="description" content="NOVAの利用規約です。公式サイトおよびアプリ利用、学習コンテンツ、アプリ内課金について説明します。">
   <meta name="keywords" content="NOVA, 宇宙, Space, 学習アプリ, Quiz, Galaxy, Astronomy, Space Learning">
   <meta name="author" content="NOVA">
   <meta name="theme-color" content="#01040b">
-  <link rel="icon" type="image/png" href="images/NOVA.png">
-  <link rel="apple-touch-icon" href="images/NOVA.png">
+  <link rel="canonical" href="https://space-nova.netlify.app/terms.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Terms of Use | NOVA">
+  <meta property="og:description" content="NOVAの利用規約です。公式サイトおよびアプリ利用、学習コンテンツ、アプリ内課金について説明します。">
+  <meta property="og:url" content="https://space-nova.netlify.app/terms.html">
+  <meta property="og:image" content="https://space-nova.netlify.app/images/optimized/og-image.jpg">
+  <meta property="og:site_name" content="NOVA">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="images/optimized/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Noto+Sans+JP:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="NOVA.css">
 </head>
-<body class="legal-page">
+<body class="legal-page" data-page="terms">
   <header class="legal-header">
-    <a class="brand" href="NOVA.html" aria-label="NOVA official website">
-      <img class="brand-logo" src="images/NOVA.png" alt="" aria-hidden="true">
+    <a class="brand" href="index.html" aria-label="NOVA official website">
+      <img class="brand-logo" src="images/optimized/NOVA-128.png" width="128" height="128" alt="" aria-hidden="true">
       <span>NOVA</span>
     </a>
-    <a class="legal-back" href="NOVA.html">公式サイトへ戻る</a>
+    <div class="legal-header-actions">
+      <div class="language-switch" role="group" aria-label="Language switcher">
+        <button class="language-option is-active" type="button" data-language-option="ja" aria-pressed="true" aria-label="Show Japanese">JP</button>
+        <button class="language-option" type="button" data-language-option="en" aria-pressed="false" aria-label="Show English">EN</button>
+      </div>
+      <a class="legal-back" href="index.html">公式サイトへ戻る</a>
+    </div>
   </header>
 
   <main class="legal-main">
     <section class="legal-hero">
       <p class="eyebrow">NOVA Official</p>
       <h1>Terms of Use</h1>
-      <p>NOVAをご利用いただく前に、本利用規約をご確認ください。</p>
+      <p>NOVA公式サイトおよびアプリをご利用いただく前に、本利用規約をご確認ください。</p>
+      <p class="eyebrow">最終更新日: 2026年12月7日</p>
     </section>
 
     <section class="legal-content">
       <article>
         <h2>Use of NOVA</h2>
-        <p>NOVAは、宇宙に関する知識を楽しく学ぶための学習アプリです。利用者は、本規約に同意したうえでアプリを利用するものとします。</p>
+        <p>NOVAは、宇宙に関する知識を楽しく学ぶための学習プロジェクトおよびアプリです。利用者は、本規約に同意したうえで公式サイトおよびアプリを利用するものとします。</p>
       </article>
       <article>
         <h2>Learning Content</h2>
-        <p>掲載される学習内容は、分かりやすさを重視して作成されています。内容の正確性には配慮しますが、常に完全であることを保証するものではありません。</p>
+        <p>掲載される宇宙科学・天文学・宇宙探査等の学習内容は、信頼できる情報源に基づき分かりやすさを重視して作成しています。内容の正確性には配慮しますが、科学的知見の更新等に伴い常に完全・最新であることを保証するものではありません。</p>
       </article>
       <article>
         <h2>In-App Purchases</h2>
-        <p>アプリ内課金が提供される場合、購入、請求、返金はApple App Storeの規約に従って処理されます。</p>
+        <p>現在のWeb版は無料で利用できます。今後のアプリ版でアプリ内課金が提供される場合、購入、請求、返金はApple App StoreまたはGoogle Playの規約に従って処理されます。</p>
       </article>
       <article>
         <h2>Prohibited Use</h2>
@@ -55,17 +81,24 @@
       </article>
       <article>
         <h2>Contact</h2>
-        <p>利用規約に関するお問い合わせは、サポートページよりご連絡ください。</p>
+        <p data-i18n-html="termsContact">利用規約に関するお問い合わせは、<a href="support.html">サポートページ</a>よりご連絡ください。</p>
       </article>
     </section>
   </main>
 
   <footer class="legal-footer">
-    <a class="brand" href="NOVA.html" aria-label="NOVA official website">
-      <img class="brand-logo" src="images/NOVA.png" alt="" aria-hidden="true">
+    <a class="brand" href="index.html" aria-label="NOVA official website">
+      <img class="brand-logo" src="images/optimized/NOVA-128.png" width="128" height="128" alt="" aria-hidden="true">
       <span>NOVA</span>
     </a>
+    <nav class="legal-footer-links" aria-label="Legal navigation">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="support.html">Support / Contact</a>
+    </nav>
     <span>© 2026 NOVA</span>
   </footer>
+
+  <script src="NOVA.js" defer></script>
 </body>
 </html>
