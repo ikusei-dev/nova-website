@@ -263,7 +263,8 @@ input {
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.05);
   color: var(--text);
-  font-size: 0.94rem;
+  /* Keep iOS Safari from zooming when this field receives focus. */
+  font-size: max(1rem, 16px);
 }
 
 .drawer-search button {
